@@ -11,6 +11,15 @@ Multi-tenant hospital management system: appointments with database-level slot l
 
 ---
 
+## Live demo
+
+| | URL |
+| --- | --- |
+| Web app (Vercel) | https://medcore-hms-lake.vercel.app |
+| API + Swagger (Render) | https://medcore-api-1pio.onrender.com/api/docs |
+
+Sign in with any demo account below (password `MedCore@123`). The API runs on Render's free plan and sleeps after 15 minutes idle, so the first request can take about a minute. Hosting: web on Vercel, API (Docker) and Key Value on Render via `render.yaml`, PostgreSQL on Supabase; the API seeds the demo data into an empty database on first start.
+
 ## Quick start (no Docker needed)
 
 Requires Node ≥ 20 and pnpm (`corepack enable`).
