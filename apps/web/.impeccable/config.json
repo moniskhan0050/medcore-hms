@@ -1,0 +1,89 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/model-pick.html"
+        ],
+        "createdAt": "2026-11-18T13:49:46.851Z",
+        "reason": "assistant decision: throwaway decision-round sketch, not shipped; spent hand kept only as the round record"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/model-pick.html"
+        ],
+        "createdAt": "2026-11-18T13:49:47.396Z",
+        "reason": "assistant decision: throwaway decision-round sketch, not shipped; spent hand kept only as the round record"
+      },
+      {
+        "rule": "undersized-ui-text",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/model-pick.html"
+        ],
+        "createdAt": "2026-11-18T13:49:47.918Z",
+        "reason": "assistant decision: throwaway decision-round sketch, not shipped; spent hand kept only as the round record"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/model-pick.html"
+        ],
+        "createdAt": "2026-11-18T13:49:48.381Z",
+        "reason": "assistant decision: throwaway decision-round sketch, not shipped; spent hand kept only as the round record"
+      },
+      {
+        "rule": "overused-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/canon.html"
+        ],
+        "createdAt": "2026-11-18T13:49:48.808Z",
+        "reason": "assistant decision: throwaway decision-round sketch, not shipped; spent hand kept only as the round record; Inter is the canon card the user picked"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/assigned.html"
+        ],
+        "createdAt": "2026-11-18T13:49:49.244Z",
+        "reason": "assistant decision: throwaway decision-round sketch, not shipped; spent hand kept only as the round record"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/assigned.html"
+        ],
+        "createdAt": "2026-11-18T14:24:01.755Z",
+        "reason": "assistant decision: unchosen decision-round sketch (spent hand), not shipped; its font belongs to the declined direction"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/model-pick.html"
+        ],
+        "createdAt": "2026-11-18T14:24:02.133Z",
+        "reason": "assistant decision: unchosen decision-round sketch (spent hand), not shipped; its font belongs to the declined direction"
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "*",
+        "files": [
+          "src/components/shared/product-preview.tsx"
+        ],
+        "createdAt": "2026-11-18T14:58:31.455Z",
+        "reason": "assistant decision: aria-hidden miniature of the dashboard drawn at reduced scale as landing/auth imagery; its small sizes are the scale, not UI text"
+      }
+    ]
+  }
+}

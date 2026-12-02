@@ -1,0 +1,55 @@
+export interface ApiSuccess<T> {
+  success: true;
+  data: T;
+  message?: string;
+}
+
+export interface PaginationMeta {
+  page: number;
+  limit: number;
+  total: number;
+  totalPages: number;
+}
+
+export interface ApiPaginated<T> {
+  success: true;
+  data: T[];
+  meta: PaginationMeta;
+}
+
+export interface ApiError {
+  success: false;
+  error: { code: string; message: string; details?: unknown };
+}
+
+export type ApiResponse<T> = ApiSuccess<T> | ApiError;
+
+export const ErrorCode = {
+  VALIDATION_ERROR: 'VALIDATION_ERROR',
+  UNAUTHORIZED: 'UNAUTHORIZED',
+  FORBIDDEN: 'FORBIDDEN',
+  NOT_FOUND: 'NOT_FOUND',
+  CONFLICT: 'CONFLICT',
+  TENANT_MISMATCH: 'TENANT_MISMATCH',
+  EMAIL_NOT_VERIFIED: 'EMAIL_NOT_VERIFIED',
+  INVALID_CREDENTIALS: 'INVALID_CREDENTIALS',
+  INVALID_OTP: 'INVALID_OTP',
+  CSRF_TOKEN_INVALID: 'CSRF_TOKEN_INVALID',
+  REFRESH_TOKEN_REUSED: 'REFRESH_TOKEN_REUSED',
+  REFRESH_TOKEN_INVALID: 'REFRESH_TOKEN_INVALID',
+  SLOT_UNAVAILABLE: 'SLOT_UNAVAILABLE',
+  PATIENT_OVERLAP: 'PATIENT_OVERLAP',
+  OUTSIDE_AVAILABILITY: 'OUTSIDE_AVAILABILITY',
+  INVALID_STATUS_TRANSITION: 'INVALID_STATUS_TRANSITION',
+  INSUFFICIENT_NON_EXPIRED_STOCK: 'INSUFFICIENT_NON_EXPIRED_STOCK',
+  ALREADY_DISPENSED: 'ALREADY_DISPENSED',
+  INVOICE_EXISTS: 'INVOICE_EXISTS',
+  INVALID_WEBHOOK_SIGNATURE: 'INVALID_WEBHOOK_SIGNATURE',
+  PAYMENT_PROVIDER_NOT_CONFIGURED: 'PAYMENT_PROVIDER_NOT_CONFIGURED',
+  OAUTH_NOT_CONFIGURED: 'OAUTH_NOT_CONFIGURED',
+  SERVICE_UNAVAILABLE: 'SERVICE_UNAVAILABLE',
+  FILE_REJECTED: 'FILE_REJECTED',
+  RATE_LIMITED: 'RATE_LIMITED',
+  INTERNAL_ERROR: 'INTERNAL_ERROR',
+} as const;
+export type ErrorCode = (typeof ErrorCode)[keyof typeof ErrorCode];

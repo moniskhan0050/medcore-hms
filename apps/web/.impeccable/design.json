@@ -1,0 +1,481 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-18T14:56:53.058Z",
+  "title": "Design System: MedCore HMS",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Clinical Blue",
+        "canonical": "hsl(221 83% 53%)",
+        "tonalRamp": [
+          "#172554",
+          "#1e3a8a",
+          "#1d4ed8",
+          "#2563eb",
+          "#3b82f6",
+          "#93c5fd",
+          "#dbeafe",
+          "#eff6ff"
+        ]
+      },
+      "primary-foreground": {
+        "role": "primary",
+        "displayName": "On Blue",
+        "canonical": "hsl(0 0% 100%)",
+        "tonalRamp": [
+          "#0f172a",
+          "#334155",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#e2e8f0",
+          "#f8fafc",
+          "#ffffff"
+        ]
+      },
+      "accent-wash": {
+        "role": "primary",
+        "displayName": "Blue Wash",
+        "canonical": "hsl(214 100% 97%)",
+        "tonalRamp": [
+          "#172554",
+          "#1e3a8a",
+          "#1d4ed8",
+          "#3b82f6",
+          "#93c5fd",
+          "#bfdbfe",
+          "#dbeafe",
+          "#eff6ff"
+        ]
+      },
+      "accent-ink": {
+        "role": "primary",
+        "displayName": "Deep Blue Ink",
+        "canonical": "hsl(224 76% 44%)",
+        "tonalRamp": [
+          "#172554",
+          "#1e3a8a",
+          "#1b48c5",
+          "#2563eb",
+          "#60a5fa",
+          "#93c5fd",
+          "#dbeafe",
+          "#eff6ff"
+        ]
+      },
+      "slate-ground": {
+        "role": "neutral",
+        "displayName": "Slate Ground",
+        "canonical": "hsl(210 40% 98%)",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#64748b",
+          "#94a3b8",
+          "#e2e8f0",
+          "#f1f5f9",
+          "#f8fafc"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface White",
+        "canonical": "hsl(0 0% 100%)",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#475569",
+          "#94a3b8",
+          "#e2e8f0",
+          "#f1f5f9",
+          "#f8fafc",
+          "#ffffff"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "hsl(222 47% 11%)",
+        "tonalRamp": [
+          "#020617",
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#64748b",
+          "#94a3b8",
+          "#e2e8f0",
+          "#f8fafc"
+        ]
+      },
+      "muted-fill": {
+        "role": "neutral",
+        "displayName": "Muted Fill",
+        "canonical": "hsl(210 40% 96%)",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#e2e8f0",
+          "#f1f5f9"
+        ]
+      },
+      "muted-ink": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "hsl(215 19% 40%)",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#536379",
+          "#7a879a",
+          "#a7b1bf",
+          "#d3d9e1",
+          "#f1f5f9"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "hsl(214 32% 91%)",
+        "tonalRamp": [
+          "#0f172a",
+          "#334155",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e2",
+          "#e1e7ef",
+          "#f1f5f9",
+          "#f8fafc"
+        ]
+      },
+      "field-stroke": {
+        "role": "neutral",
+        "displayName": "Field Stroke",
+        "canonical": "hsl(214 28% 84%)",
+        "tonalRamp": [
+          "#0f172a",
+          "#334155",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e2",
+          "#e1e7ef",
+          "#f1f5f9",
+          "#f8fafc"
+        ]
+      },
+      "success": {
+        "role": "state",
+        "displayName": "Success Green",
+        "canonical": "hsl(142 72% 29%)",
+        "tonalRamp": [
+          "#052e16",
+          "#14532d",
+          "#157f3c",
+          "#16a34a",
+          "#4ade80",
+          "#86efac",
+          "#dcfce7",
+          "#f0fdf4"
+        ]
+      },
+      "warning": {
+        "role": "state",
+        "displayName": "Amber Warning",
+        "canonical": "hsl(26 90% 37%)",
+        "tonalRamp": [
+          "#451a03",
+          "#78350f",
+          "#b35309",
+          "#d97706",
+          "#f59e0b",
+          "#fcd34d",
+          "#fef3c7",
+          "#fffbeb"
+        ]
+      },
+      "destructive": {
+        "role": "state",
+        "displayName": "Destructive Red",
+        "canonical": "hsl(0 72% 44%)",
+        "tonalRamp": [
+          "#450a0a",
+          "#7f1d1d",
+          "#c11f1f",
+          "#dc2626",
+          "#f87171",
+          "#fca5a5",
+          "#fee2e2",
+          "#fef2f2"
+        ]
+      },
+      "chart-in-progress": {
+        "role": "state",
+        "displayName": "In-Progress Amber",
+        "canonical": "hsl(38 92% 50%)",
+        "tonalRamp": [
+          "#451a03",
+          "#78350f",
+          "#b45309",
+          "#d97706",
+          "#f59e0b",
+          "#fcd34d",
+          "#fef3c7",
+          "#fffbeb"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Landing-page hero headline only; 40px on phones."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page title naming the context (Overview, My health), never a greeting."
+      },
+      "metric": {
+        "displayName": "Metric",
+        "purpose": "The single tabular figure in a KPI card; only alert recolours it."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Table cells, row titles, descriptions."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "KPI labels and small actions, 400 in Muted Ink."
+      },
+      "group-label": {
+        "displayName": "Group Label",
+        "purpose": "Sentence-case list-group names in the sidebar and search palette only."
+      },
+      "reading": {
+        "displayName": "Reading",
+        "purpose": "Geist Mono for measurements and times: appointment times, row leads, counts, lab values with units, ranked-list amounts, chart ticks. A reading never breaks across lines."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card",
+        "value": "0 1px 2px 0 hsl(222 47% 11% / 0.04), 0 1px 3px 0 hsl(222 47% 11% / 0.03)",
+        "purpose": "Cards, inputs, outline buttons, active tab."
+      },
+      {
+        "name": "pop",
+        "value": "0 12px 32px -8px hsl(222 47% 11% / 0.16), 0 2px 6px -1px hsl(222 47% 11% / 0.06)",
+        "purpose": "Dropdowns, search palette, dialogs, chart tooltips, mobile drawer."
+      },
+      {
+        "name": "frame",
+        "value": "0 40px 80px -24px hsl(222 47% 11% / 0.22), 0 12px 24px -12px hsl(222 47% 11% / 0.12)",
+        "purpose": "Landing-page product preview frame only."
+      },
+      {
+        "name": "focus-ring",
+        "value": "0 0 0 2px hsl(var(--background)), 0 0 0 4px hsl(221 83% 53%)",
+        "purpose": "Keyboard focus on buttons and nav; fields use a 3px ring at 15% blue with a blue border."
+      }
+    ],
+    "motion": [
+      {
+        "name": "state-change",
+        "value": "150ms ease-out",
+        "purpose": "Colour, border, opacity and shadow transitions on controls, rows and nav."
+      },
+      {
+        "name": "press",
+        "value": "scale(0.98)",
+        "purpose": "Button active state."
+      },
+      {
+        "name": "fade-up",
+        "value": "420ms cubic-bezier(0.16, 1, 0.3, 1), translateY(6px) to 0",
+        "purpose": "One entry animation per page; disabled under prefers-reduced-motion."
+      },
+      {
+        "name": "sidebar",
+        "value": "200ms ease-out width/transform",
+        "purpose": "Sidebar collapse and mobile drawer."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      },
+      {
+        "name": "content-max",
+        "value": "1440px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one blue action on a surface.",
+      "html": "<button class=\"ds-btn-primary\">New appointment</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border: none; border-radius: 8px; background: hsl(var(--primary, 221 83% 53%)); color: #fff; font: 500 14px/1 Inter, system-ui, sans-serif; letter-spacing: -0.011em; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 1px 2px hsl(222 47% 11% / 0.12); cursor: pointer; transition: background-color 150ms ease-out, transform 150ms ease-out; } .ds-btn-primary:hover { background: hsl(var(--primary, 221 83% 53%) / 0.9); } .ds-btn-primary:active { transform: scale(0.98); } .ds-btn-primary:focus-visible { outline: none; box-shadow: 0 0 0 2px #f8fafc, 0 0 0 4px hsl(221 83% 53%); }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary action next to a primary one.",
+      "html": "<button class=\"ds-btn-outline\">Export</button>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border: 1px solid #cbd5e2; border-radius: 8px; background: #fff; color: #0f172a; font: 500 14px/1 Inter, system-ui, sans-serif; letter-spacing: -0.011em; box-shadow: 0 1px 2px 0 hsl(222 47% 11% / 0.04), 0 1px 3px 0 hsl(222 47% 11% / 0.03); cursor: pointer; transition: background-color 150ms ease-out, border-color 150ms ease-out, transform 150ms ease-out; } .ds-btn-outline:hover { background: #f1f5f9; border-color: rgb(83 99 121 / 0.3); } .ds-btn-outline:active { transform: scale(0.98); } .ds-btn-outline:focus-visible { outline: none; box-shadow: 0 0 0 2px #f8fafc, 0 0 0 4px hsl(221 83% 53%); }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Toolbar and card-header actions.",
+      "html": "<button class=\"ds-btn-ghost\">Open schedule <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border: none; border-radius: 8px; background: transparent; color: #2563eb; font: 500 13px/1 Inter, system-ui, sans-serif; cursor: pointer; transition: background-color 150ms ease-out; } .ds-btn-ghost:hover { background: #f1f5f9; } .ds-btn-ghost:focus-visible { outline: none; box-shadow: 0 0 0 2px #f8fafc, 0 0 0 4px hsl(221 83% 53%); }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Default field with blue border and soft ring on focus.",
+      "html": "<input class=\"ds-input\" placeholder=\"Patient name\" />",
+      "css": ".ds-input { height: 36px; width: 260px; padding: 8px 12px; border: 1px solid #cbd5e2; border-radius: 8px; background: #fff; color: #0f172a; font: 400 14px/20px Inter, system-ui, sans-serif; box-shadow: 0 1px 2px 0 hsl(222 47% 11% / 0.04), 0 1px 3px 0 hsl(222 47% 11% / 0.03); transition: border-color 150ms ease-out, box-shadow 150ms ease-out; } .ds-input::placeholder { color: #536379; } .ds-input:hover { border-color: rgb(83 99 121 / 0.4); } .ds-input:focus-visible { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgb(37 99 235 / 0.15); }"
+    },
+    {
+      "name": "Status Pills",
+      "kind": "chip",
+      "refersTo": "status-pill-success",
+      "description": "Tinted pill with leading dot and label; colour follows the Fixed Meaning Rule.",
+      "html": "<div class=\"ds-pills\"><span class=\"ds-pill ds-pill-confirmed\"><i></i>Confirmed</span><span class=\"ds-pill ds-pill-success\"><i></i>Completed</span><span class=\"ds-pill ds-pill-warning\"><i></i>In Progress</span><span class=\"ds-pill ds-pill-destructive\"><i></i>Cancelled</span><span class=\"ds-pill ds-pill-neutral\"><i></i>No Show</span></div>",
+      "css": ".ds-pills { display: flex; flex-wrap: wrap; gap: 8px; } .ds-pill { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: 9999px; font: 500 12px/20px Inter, system-ui, sans-serif; white-space: nowrap; } .ds-pill i { width: 6px; height: 6px; border-radius: 9999px; background: currentColor; } .ds-pill-confirmed { background: #eff6ff; color: #1b48c5; } .ds-pill-success { background: rgb(21 127 60 / 0.1); color: #157f3c; } .ds-pill-warning { background: rgb(179 83 9 / 0.1); color: #b35309; } .ds-pill-destructive { background: rgb(193 31 31 / 0.1); color: #c11f1f; } .ds-pill-neutral { background: #f1f5f9; color: #536379; }"
+    },
+    {
+      "name": "KPI Card",
+      "kind": "card",
+      "refersTo": "stat-card",
+      "description": "Label, one large tabular value, a quiet context line.",
+      "html": "<div class=\"ds-kpi\"><p class=\"ds-kpi-label\">Revenue this month</p><p class=\"ds-kpi-value\">₹81,367</p><p class=\"ds-kpi-hint\">Month to date</p></div>",
+      "css": ".ds-kpi { width: 240px; padding: 20px; background: #fff; border: 1px solid #e1e7ef; border-radius: 12px; box-shadow: 0 1px 2px 0 hsl(222 47% 11% / 0.04), 0 1px 3px 0 hsl(222 47% 11% / 0.03); font-family: Inter, system-ui, sans-serif; color: #0f172a; } .ds-kpi p { margin: 0; } .ds-kpi-label { font-size: 13px; font-weight: 500; color: #536379; } .ds-kpi-value { margin-top: 12px !important; font-size: 28px; font-weight: 600; line-height: 1; letter-spacing: -0.032em; font-variant-numeric: tabular-nums; } .ds-kpi-hint { margin-top: 10px !important; font-size: 12px; color: #536379; }"
+    },
+    {
+      "name": "Queue Card",
+      "kind": "custom",
+      "refersTo": "card",
+      "description": "Card with header action and hairline-divided rows; the house list pattern.",
+      "html": "<div class=\"ds-queue\"><div class=\"ds-queue-head\"><span class=\"ds-queue-title\">Today's appointments <b>2</b></span><a class=\"ds-queue-act\" href=\"#\">Open schedule</a></div><ul><li><span class=\"ds-lead\">9:00 am</span><span class=\"ds-main\"><strong>Saanvi Joshi</strong><small>Dr. Priya Nair · Paediatrics</small></span><span class=\"ds-pill-w\">In Progress</span></li><li><span class=\"ds-lead\">10:00 am</span><span class=\"ds-main\"><strong>Arnav Bose</strong><small>Dr. Arjun Kulkarni · Orthopaedics</small></span><span class=\"ds-pill-b\">Confirmed</span></li></ul></div>",
+      "css": ".ds-queue { width: 420px; background: #fff; border: 1px solid #e1e7ef; border-radius: 12px; box-shadow: 0 1px 2px 0 hsl(222 47% 11% / 0.04); font-family: Inter, system-ui, sans-serif; color: #0f172a; overflow: hidden; } .ds-queue-head { display: flex; align-items: center; justify-content: space-between; padding: 20px 20px 16px; } .ds-queue-title { font-size: 15px; font-weight: 600; letter-spacing: -0.011em; } .ds-queue-title b { margin-left: 6px; padding: 0 6px; border-radius: 9999px; background: #f1f5f9; color: #536379; font-size: 12px; font-weight: 500; } .ds-queue-act { color: #2563eb; font-size: 13px; font-weight: 500; text-decoration: none; } .ds-queue ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid #e1e7ef; } .ds-queue li { display: flex; align-items: center; gap: 16px; padding: 12px 20px; border-top: 1px solid #e1e7ef; transition: background-color 150ms ease-out; } .ds-queue li:first-child { border-top: none; } .ds-queue li:hover { background: rgb(241 245 249 / 0.4); } .ds-lead { width: 72px; flex: none; font-size: 13px; font-weight: 500; color: #536379; font-variant-numeric: tabular-nums; } .ds-main { flex: 1; min-width: 0; display: flex; flex-direction: column; } .ds-main strong { font-size: 14px; font-weight: 500; } .ds-main small { font-size: 12px; color: #536379; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ds-pill-w, .ds-pill-b { padding: 2px 8px; border-radius: 9999px; font-size: 12px; font-weight: 500; } .ds-pill-w { background: rgb(179 83 9 / 0.1); color: #b35309; } .ds-pill-b { background: #eff6ff; color: #1b48c5; }"
+    },
+    {
+      "name": "Sidebar Navigation",
+      "kind": "nav",
+      "refersTo": "nav-item-active",
+      "description": "Grouped sidebar with uppercase group labels and a Blue Wash active row.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-item is-active\" href=\"#\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"9\" rx=\"1\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"5\" rx=\"1\"/><rect x=\"14\" y=\"12\" width=\"7\" height=\"9\" rx=\"1\"/><rect x=\"3\" y=\"16\" width=\"7\" height=\"5\" rx=\"1\"/></svg>Overview</a><p class=\"ds-nav-group\">Clinical</p><a class=\"ds-nav-item\" href=\"#\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 2v4M8 2v4M3 10h18\"/></svg>Appointments</a><a class=\"ds-nav-item\" href=\"#\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/></svg>Patients</a></nav>",
+      "css": ".ds-nav { width: 224px; padding: 12px; background: #fff; border-right: 1px solid #e1e7ef; font-family: Inter, system-ui, sans-serif; } .ds-nav-group { margin: 20px 0 4px; padding: 0 10px; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #536379; } .ds-nav-item { display: flex; align-items: center; gap: 10px; height: 32px; padding: 0 10px; border-radius: 8px; color: #536379; font-size: 13.5px; font-weight: 500; text-decoration: none; transition: background-color 150ms ease-out, color 150ms ease-out; } .ds-nav-item:hover { background: #f1f5f9; color: #0f172a; } .ds-nav-item.is-active { background: #eff6ff; color: #1b48c5; } .ds-nav-item.is-active svg { color: #2563eb; } .ds-nav-item:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }"
+    },
+    {
+      "name": "Global Search",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Signature ⌘K / Ctrl K search field in the top bar.",
+      "html": "<label class=\"ds-search\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/></svg><input placeholder=\"Search…\" /><kbd>Ctrl K</kbd></label>",
+      "css": ".ds-search { position: relative; display: flex; align-items: center; width: 360px; font-family: Inter, system-ui, sans-serif; } .ds-search svg { position: absolute; left: 12px; color: #536379; pointer-events: none; } .ds-search input { width: 100%; height: 36px; padding: 0 56px 0 36px; border: 1px solid transparent; border-radius: 8px; background: #f1f5f9; color: #0f172a; font-size: 14px; transition: background-color 150ms ease-out, border-color 150ms ease-out, box-shadow 150ms ease-out; } .ds-search input::placeholder { color: #536379; } .ds-search input:hover { border-color: #e1e7ef; } .ds-search input:focus-visible { outline: none; background: #fff; border-color: #2563eb; box-shadow: 0 0 0 3px rgb(37 99 235 / 0.15); } .ds-search kbd { position: absolute; right: 8px; padding: 2px 6px; border: 1px solid #e1e7ef; border-radius: 4px; background: #fff; color: #536379; font: 500 11px Inter, system-ui, sans-serif; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Quiet Ward Desk",
+    "overview": "MedCore is the category standard executed at full craft: the calm, light clinical SaaS workspace of Stripe Dashboard, Linear and Vercel, applied to a hospital. A cool slate-tinted ground carries white surfaces edged by 1px slate hairlines and a near-invisible shadow. One blue does all the pointing: action, selection, focus. Everything else is ink, slate and a small, strict vocabulary of state colours.\n\nDensity is that of an operations tool, not a marketing page. Cards hold KPIs, queues and charts. Rows are 48px, labels are 13px, and figures are tabular everywhere, so a receptionist, a lab technician or an accountant can read status and money at a glance and act in one click. Motion is short and functional: 150ms ease-out colour and opacity changes, and one fade-up when a page enters.\n\nThis system replaced an earlier teal-everything shadcn look and its flat grid of identical icon-tile stat cards. Convention is the commitment here; there is no novelty world.",
+    "keyCharacteristics": [
+      "Slate-tinted ground, white cards, 1px hairlines, shadows you barely see.",
+      "One blue accent (#2563eb) reserved for action, selection and focus.",
+      "State is a tinted pill with a leading dot and a label; it never relies on colour alone.",
+      "Inter with tight negative tracking on headings and tabular figures in every table, time and metric.",
+      "12px cards, 8px controls, full-round pills."
+    ],
+    "rules": [
+      {
+        "name": "The One Blue Rule",
+        "body": "Blue means \"you can act here\" or \"this is selected/focused\". The only status that may wear blue is Confirmed, because slate is already taken by No Show and the other neutral states.",
+        "section": "colors"
+      },
+      {
+        "name": "The Fixed Meaning Rule",
+        "body": "Green is done, amber is waiting, red is failed or abnormal, slate is neutral. A status pill and its chart slice always use the same colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Label Always Rule",
+        "body": "No state is shown by colour alone. Pills carry their label; abnormal values are written out, not just tinted.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "Every number that can sit next to another number (money, counts, times, dates) uses tabular figures.",
+        "section": "typography"
+      },
+      {
+        "name": "The Whole Rupee Rule",
+        "body": "Aggregates (KPIs, chart axes and totals) show whole rupees via `formatRupees`, and axes abbreviate to \"₹12k\". Exact bills and invoice lines keep paise via `formatCurrency`.",
+        "section": "typography"
+      },
+      {
+        "name": "The Min-Width Zero Rule",
+        "body": "Every grid puts `min-width: 0` on its children (`[&>*]:min-w-0`), so tables and truncated text never push the page wider than 390px.",
+        "section": "layout"
+      },
+      {
+        "name": "The Lone KPI Rule",
+        "body": "When a 2-up KPI grid has an odd card left over, that card spans both columns on phones.",
+        "section": "layout"
+      },
+      {
+        "name": "The Hairline First Rule",
+        "body": "A surface separates itself with its 1px border before it uses a shadow. Pop shadows are only for things that float above the page.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep Clinical Blue (#2563eb) for action, selection and focus; the Confirmed pill is the only status allowed to use it.",
+      "**Do** show every state as a tinted pill (10% fill) with a leading dot and its written label.",
+      "**Do** use tabular figures for every number, whole rupees for aggregates (`formatRupees`), and paise for exact bills (`formatCurrency`).",
+      "**Do** put `min-width: 0` on grid children, keep KPI grids 2-up below xl, and let a lone third KPI span both columns on phones.",
+      "**Do** build lists inside cards as hairline-divided rows (Queue Card), and sort abnormal results first in Destructive Red, never truncated.",
+      "**Do** fill categorical charts with one Clinical Blue, colour status charts with the state colours, and gap-fill daily series with zero.",
+      "**Do** keep transitions to 150ms ease-out colour and opacity, with one 420ms fade-up on page entry; honour reduced motion."
+    ],
+    "donts": [
+      "Don't put an eyebrow or kicker label above a heading, and don't use uppercase tracked labels anywhere; group labels are sentence case.",
+      "**Don't** give cards coloured side borders or icon-tile headers.",
+      "**Don't** use emoji or unicode glyphs as icons; use lucide icons (stroke 1.75 in navigation).",
+      "**Don't** use gradient text.",
+      "**Don't** give bars in a categorical chart different hues.",
+      "**Don't** nest bordered boxes inside a card.",
+      "**Don't** convey status, abnormality or money state by colour alone.",
+      "Don't greet in a page title (Good day, Ananya); the title names the context.",
+      "Don't add icons, sparklines or count pills to KPI cards or card headers."
+    ]
+  }
+}

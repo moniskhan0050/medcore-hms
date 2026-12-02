@@ -1,0 +1,31 @@
+{
+  "name": "medcore-hms",
+  "private": true,
+  "version": "1.0.0",
+  "packageManager": "pnpm@12.3.4",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "pnpm --filter @medcore/types build && pnpm --filter api build && pnpm --filter web build",
+    "build:types": "pnpm --filter @medcore/types build",
+    "dev": "pnpm build:types && pnpm -r --parallel --filter api --filter web dev",
+    "dev:local": "pnpm build:types && pnpm --filter api dev:local",
+    "lint": "eslint . --max-warnings=0",
+    "typecheck": "pnpm build:types && pnpm -r typecheck",
+    "test": "pnpm build:types && pnpm --filter api test && pnpm --filter api test:int && pnpm --filter web test",
+    "test:e2e": "pnpm --filter web test:e2e",
+    "format": "prettier --write .",
+    "verify": "pnpm --filter api prisma:validate && pnpm typecheck && pnpm lint && pnpm test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "@next/eslint-plugin-next": "^15.5.0",
+    "eslint": "^9.39.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "globals": "^16.0.0",
+    "prettier": "^3.6.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.46.0"
+  }
+}
