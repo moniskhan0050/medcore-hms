@@ -1,0 +1,112 @@
+name: medcore
+
+# Production-style stack: nginx (80→443) → web (Next.js) + api (NestJS) → postgres 16 + redis 7.
+# 1) cp .env.example .env and fill secrets   2) sh nginx/gen-certs.sh   3) docker compose up -d --build
+# Demo data: docker compose --profile seed run --rm seed
+
+x-api-env: &api-env
+  DATABASE_URL: postgresql://medcore:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@postgres:5432/medcore
+  REDIS_URL: redis://:${REDIS_PASSWORD:?set REDIS_PASSWORD in .env}@redis:6379
+  NODE_ENV: production
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: medcore
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: medcore
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U medcore -d medcore']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ['redis-server', '--appendonly', 'yes', '--requirepass', '${REDIS_PASSWORD}']
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ['CMD-SHELL', 'redis-cli -a "$$REDIS_PASSWORD" ping | grep PONG']
+      interval: 5s
+      retries: 20
+
+  api:
+    # Built locally, or pulled from ECR by deploy/deploy.sh (API_IMAGE=<registry>/medcore-api:<tag>).
+    image: ${API_IMAGE:-medcore-api:local}
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+      target: runner
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      <<: *api-env
+      # Chromium in an unprivileged container cannot use its sandbox; pages render with JS and network disabled.
+      PUPPETEER_NO_SANDBOX: 'true'
+      UPLOAD_DIR: /data/uploads
+    volumes:
+      - uploads:/data/uploads
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    healthcheck:
+      test: ['CMD-SHELL', 'wget -qO- http://localhost:3001/api/health || exit 1']
+      interval: 15s
+      timeout: 5s
+      retries: 10
+
+  web:
+    image: ${WEB_IMAGE:-medcore-web:local}
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+        NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY: ${NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY:-}
+        NEXT_PUBLIC_SENTRY_DSN: ${NEXT_PUBLIC_SENTRY_DSN:-}
+        NEXT_PUBLIC_HOSPITAL_TZ: ${HOSPITAL_TZ:-Asia/Kolkata}
+    restart: unless-stopped
+    environment:
+      API_INTERNAL_URL: http://api:3001
+      SENTRY_DSN: ${SENTRY_DSN:-}
+    depends_on:
+      api: { condition: service_healthy }
+
+  nginx:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    ports:
+      - '80:80'
+      - '443:443'
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/certs:/etc/nginx/certs:ro
+    depends_on:
+      - api
+      - web
+
+  seed:
+    profiles: ['seed']
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+      target: builder
+    env_file: .env
+    environment:
+      <<: *api-env
+    working_dir: /repo/apps/api
+    command: ['sh', '-c', 'npx prisma migrate deploy && npx tsx prisma/seed.ts']
+    depends_on:
+      postgres: { condition: service_healthy }
+
+volumes:
+  pgdata:
+  redisdata:
+  uploads:
