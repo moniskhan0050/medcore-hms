@@ -44,7 +44,7 @@ Where to look in the code:
 | Integration tests against a real PostgreSQL | [apps/api/test/](apps/api/test/): double booking, tenancy, patient isolation, refresh-token reuse, billing, payment webhooks, pharmacy FIFO |
 | Endpoint × role matrix | [docs/MEDCORE_API_MATRIX.md](docs/MEDCORE_API_MATRIX.md) |
 
-Run it locally: `pnpm install && pnpm dev:local` starts the API on :3001 with an embedded PostgreSQL (Swagger at http://localhost:3001/api/docs); `pnpm --filter api test` and `pnpm --filter api test:int` run the unit and integration suites.
+Run it locally: `pnpm install && pnpm dev:local` starts the API on :3001 with an embedded PostgreSQL (Swagger at http://localhost:3001/api/docs); `pnpm --filter api test` runs 53 unit tests and `pnpm --filter api test:int` runs 48 integration tests against a real PostgreSQL database.
 
 ## Quick start (no Docker needed)
 
