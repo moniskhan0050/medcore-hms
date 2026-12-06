@@ -20,6 +20,32 @@ Multi-tenant hospital management system: appointments with database-level slot l
 
 Sign in with any demo account below (password `MedCore@123`). The API runs on Render's free plan and sleeps after 15 minutes idle, so the first request can take about a minute. Hosting: web on Vercel, API (Docker) and Key Value on Render via `render.yaml`, PostgreSQL on Supabase; the API seeds the demo data into an empty database on first start.
 
+## Backend for reviewers
+
+The backend is a separate NestJS service with its own deployment, not Next.js API routes. The web app only calls it over REST and WebSocket.
+
+| What | Link |
+| --- | --- |
+| Interactive API docs (Swagger UI): 91 endpoints in 20 groups | https://medcore-api-1pio.onrender.com/api/docs |
+| Health check (API + database round trip) | https://medcore-api-1pio.onrender.com/api/health |
+| OpenAPI 3 spec (import into Postman or Insomnia) | https://medcore-api-1pio.onrender.com/api/docs-json |
+
+**Try the API in 30 seconds:** open Swagger → **Auth → `POST /api/auth/login`** → *Try it out* → *Execute*. The demo credentials are prefilled and the token is applied to every endpoint automatically. Then call e.g. `GET /api/patients`, `GET /api/analytics/kpis` or `GET /api/pharmacy/expiring`. Log in as another role (`doctor1@citycare.dev`, `patient1@citycare.dev`, …) to see RBAC return 403 on endpoints that role may not use.
+
+Where to look in the code:
+
+| Concern | File |
+| --- | --- |
+| Feature modules (controller → service → Prisma) | [apps/api/src/modules/](apps/api/src/modules/) |
+| Database schema (25 models), migrations, seed | [apps/api/prisma/schema.prisma](apps/api/prisma/schema.prisma) · [migrations/](apps/api/prisma/migrations/) · [seed.ts](apps/api/prisma/seed.ts) · [ER diagram](docs/ER_DIAGRAM.md) |
+| Auth: JWT + CSRF, tenant isolation, role checks | [jwt-auth.guard.ts](apps/api/src/common/jwt-auth.guard.ts) · [tenant.guard.ts](apps/api/src/common/tenant.guard.ts) · [roles.guard.ts](apps/api/src/common/roles.guard.ts) · [permissions.ts](packages/types/src/permissions.ts) |
+| Response envelope, audit log, error mapping | [response.interceptor.ts](apps/api/src/common/response.interceptor.ts) · [audit.interceptor.ts](apps/api/src/common/audit.interceptor.ts) · [http-exception.filter.ts](apps/api/src/common/http-exception.filter.ts) |
+| Field encryption (pgcrypto), background jobs (BullMQ) | [pgcrypto.service.ts](apps/api/src/common/pgcrypto.service.ts) · [queue.service.ts](apps/api/src/common/queue.service.ts) · [modules/jobs/](apps/api/src/modules/jobs/) |
+| Integration tests against a real PostgreSQL | [apps/api/test/](apps/api/test/): double booking, tenancy, patient isolation, refresh-token reuse, billing, payment webhooks, pharmacy FIFO |
+| Endpoint × role matrix | [docs/MEDCORE_API_MATRIX.md](docs/MEDCORE_API_MATRIX.md) |
+
+Run it locally: `pnpm install && pnpm dev:local` starts the API on :3001 with an embedded PostgreSQL (Swagger at http://localhost:3001/api/docs); `pnpm --filter api test` and `pnpm --filter api test:int` run the unit and integration suites.
+
 ## Quick start (no Docker needed)
 
 Requires Node ≥ 20 and pnpm (`corepack enable`).

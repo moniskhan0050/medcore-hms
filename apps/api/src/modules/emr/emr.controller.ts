@@ -1,6 +1,6 @@
 import { Body, Controller, Get, Param, Post, Query, UploadedFile, UseInterceptors } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
-import { ApiBearerAuth, ApiConsumes, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiConsumes, ApiOperation, ApiQuery, ApiTags } from '@nestjs/swagger';
 import { CurrentUser, Roles, TenantId, type AuthContext } from '../../common/decorators';
 import { multerOptions } from '../../common/file-validation';
 import { CreateMedicalRecordDto, CreateVaccinationDto } from './emr.dto';
@@ -57,6 +57,7 @@ export class Icd10Controller {
 
   @Roles('DOCTOR')
   @Get()
+  @ApiQuery({ name: 'search', required: false, example: 'diabetes' })
   search(@Query('search') search?: string) {
     return this.emr.searchIcd10(search);
   }

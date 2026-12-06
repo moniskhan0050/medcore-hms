@@ -30,7 +30,7 @@ export class CreateBatchDto {
 }
 
 export class ExpiringQueryDto {
-  @ApiPropertyOptional({ default: 30 }) @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(365) days = 30;
+  @ApiPropertyOptional({ type: 'integer', default: 30, minimum: 1, maximum: 365 }) @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(365) days = 30;
   @ApiPropertyOptional({ description: 'Also list already-expired batches with stock' })
   @IsOptional()
   @Transform(({ value }) => value === 'true' || value === true)

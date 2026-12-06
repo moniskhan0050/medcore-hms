@@ -1,5 +1,5 @@
 import { Controller, Get, Query } from '@nestjs/common';
-import { ApiBearerAuth, ApiOperation, ApiPropertyOptional, ApiTags } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiOperation, ApiProperty, ApiPropertyOptional, ApiTags } from '@nestjs/swagger';
 import { SEARCH_TYPES, type SearchType } from '@medcore/types';
 import { Type } from 'class-transformer';
 import { IsIn, IsInt, IsISO8601, IsOptional, IsString, Max, MaxLength, Min } from 'class-validator';
@@ -13,10 +13,10 @@ class RevenueQueryDto {
 }
 
 class SearchQueryDto {
-  @ApiPropertyOptional() @IsString() @MaxLength(100) q: string;
+  @ApiProperty({ example: 'sharma' }) @IsString() @MaxLength(100) q: string;
   @ApiPropertyOptional({ enum: SEARCH_TYPES, description: 'Filter to one entity type' }) @IsOptional() @IsIn(SEARCH_TYPES) type?: SearchType;
-  @ApiPropertyOptional({ default: 1 }) @IsOptional() @Type(() => Number) @IsInt() @Min(1) page = 1;
-  @ApiPropertyOptional({ default: 8, maximum: 50 }) @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(50) limit = 8;
+  @ApiPropertyOptional({ type: 'integer', default: 1, minimum: 1 }) @IsOptional() @Type(() => Number) @IsInt() @Min(1) page = 1;
+  @ApiPropertyOptional({ type: 'integer', default: 8, minimum: 1, maximum: 50 }) @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(50) limit = 8;
   @ApiPropertyOptional() @IsOptional() @IsString() hospitalId?: string;
 }
 

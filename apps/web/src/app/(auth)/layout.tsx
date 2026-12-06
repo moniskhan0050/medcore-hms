@@ -13,7 +13,12 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
         <main className="flex flex-1 items-center justify-center py-12">
           <div className="w-full max-w-[380px] animate-fade-up">{children}</div>
         </main>
-        <p className="text-xs text-muted-foreground">Encrypted records · Role-based access · Every change audit-logged</p>
+        <p className="text-xs text-muted-foreground">
+          Encrypted records · Role-based access · Every change audit-logged ·{' '}
+          <a href="/api/docs" target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-foreground">
+            REST API docs (Swagger)
+          </a>
+        </p>
       </div>
       <aside className="relative hidden flex-col justify-center overflow-hidden border-l bg-background py-16 pl-14 lg:flex">
         <div className="max-w-[460px] pr-14">

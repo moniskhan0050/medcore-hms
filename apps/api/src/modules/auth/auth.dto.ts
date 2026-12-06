@@ -18,9 +18,9 @@ export class RegisterDto {
 }
 
 export class LoginDto {
-  @ApiProperty() @Transform(lower) @IsEmail() email: string;
-  @ApiProperty() @IsString() @MaxLength(72) password: string;
-  @ApiPropertyOptional({ description: 'Stable per-device id used to key refresh tokens' })
+  @ApiProperty({ example: 'admin@citycare.dev' }) @Transform(lower) @IsEmail() email: string;
+  @ApiProperty({ example: 'MedCore@123' }) @IsString() @MaxLength(72) password: string;
+  @ApiPropertyOptional({ description: 'Stable per-device id used to key refresh tokens', example: 'swagger-ui-demo' })
   @IsOptional()
   @Matches(/^[\w-]{8,64}$/)
   deviceId?: string;
