@@ -70,7 +70,7 @@ function CreateInvoiceDialog() {
   const [appointmentId, setAppointmentId] = useState('');
   const [roomId, setRoomId] = useState('');
   const [roomDays, setRoomDays] = useState('1');
-  const appts = useResource<AppointmentDto[]>(['appointments', 'billable'], open ? '/appointments?status=COMPLETED&when=past&limit=50' : null);
+  const appts = useResource<AppointmentDto[]>(['appointments', 'billable'], open ? '/appointments?status=COMPLETED&limit=50' : null);
   const rooms = useResource<RoomDto[]>(['rooms', 'billing'], open ? '/rooms?limit=100' : null);
   const unbilled = appts.data?.filter((a) => !a.invoice) ?? [];
   const m = useMutate(() => api.post('/invoices', { appointmentId, ...(roomId ? { roomId, roomDays: Number(roomDays) } : {}) }), {

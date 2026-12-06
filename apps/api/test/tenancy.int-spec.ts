@@ -96,7 +96,7 @@ describe('Tenancy isolation & RBAC', () => {
     ['DOCTOR', 'doctor', 'post', '/api/invoices', 403],
     ['HOSPITAL_ADMIN', 'admin', 'get', '/api/analytics/kpis', 200],
     ['NURSE', 'nurse', 'get', '/api/rooms', 200],
-  ] as const)('%s → %s %s returns %i', async (_role, who, method, path, status) => {
+  ] as const)('%s (%s): %s %s returns %i', async (_role, who, method, path, status) => {
     const email = who === 'patient' ? w.a.patients[0].email : who === 'doctor' ? w.a.doctors[0].email : w.a.emails[who];
     const s = await login(ctx.http, email);
     const res = await request(ctx.http)[method](path).set(bearer(s.token)).send({});
